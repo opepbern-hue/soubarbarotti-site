@@ -102,7 +102,7 @@ export async function seed(prisma: PrismaClient, log = console.log, withPlacehol
       data: {
         id: 1,
         heroMediaId: media['abertura'],
-        heroLocation: 'Palhoça, SC & remoto',
+        heroLocation: '240+ vídeos editados desde 2020. Atendo online, Brasil e exterior.',
         heroTagline: 'Dirijo vídeos com cara de cinema feitos com IA generativa, para marcas e empreendedores. Sem set, sem câmera, sem elenco.',
         heroList: ['Filmes de marca', 'Comerciais e anúncios', 'Vídeo imobiliário', 'Marca pessoal em vídeo', 'Conteúdo para redes'],
         numbersUseCounters: false,
@@ -113,7 +113,7 @@ export async function seed(prisma: PrismaClient, log = console.log, withPlacehol
         aboutName: 'Barbarotti',
         aboutRole: 'Diretor de vídeo com IA',
         aboutBio: [
-          'Tenho 21 anos e moro em Palhoça (SC). Dirijo vídeos com IA generativa para marcas e empreendedores.',
+          'Tenho 21 anos e dirijo vídeos com IA generativa para marcas e empreendedores.',
           'Antes de gerar qualquer imagem, eu planejo cada cena. Depois cuido do acabamento até o vídeo ter cara de cinema.',
           'Estou construindo isso do zero e mostro o processo no Instagram, erros incluídos.',
           P('como e quando você começou com vídeo e IA'),
@@ -122,10 +122,10 @@ export async function seed(prisma: PrismaClient, log = console.log, withPlacehol
         footerLine1: 'a sua ideia,',
         footerLine2: 'com cara de cinema.',
         entityPhrase:
-          'Barbarotti (@soubarbarotti) é diretor de vídeo cinematográfico com IA generativa para marcas e empreendedores, baseado em Palhoça, SC.',
+          'Barbarotti (@soubarbarotti) é diretor de vídeo cinematográfico com IA generativa para marcas e empreendedores.',
         seoTitle: 'Vídeo cinematográfico com IA para marcas | soubarbarotti',
         seoDescription:
-          'Sou o Barbarotti, diretor de vídeo com IA em Palhoça (SC). Filmes de marca, comerciais e vídeos imobiliários sem set, câmera ou elenco.',
+          'Sou o Barbarotti, diretor de vídeo com IA. Filmes de marca, comerciais e vídeos imobiliários sem set, câmera ou elenco.',
       },
     });
     log('[seed] configurações do site criadas');

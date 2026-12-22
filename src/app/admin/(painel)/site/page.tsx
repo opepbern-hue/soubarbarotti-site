@@ -54,10 +54,10 @@ export default async function SiteSettingsPage({ searchParams }: Props) {
               label="Vídeo de fundo da Abertura"
               hint="Vídeo que roda em loop com cara de cinema no topo do site."
             />
-            <Field label="Localização" hint="Exemplo: Palhoça, SC & Remoto">
+            <Field label="Linha de prova (embaixo dos botões)" hint="Exemplo: 240+ vídeos editados desde 2020. Nunca coloque a cidade.">
               <input name="heroLocation" defaultValue={s.heroLocation.replace(/^●?\s*REC:\s*/i, '')} className={inputCls} />
             </Field>
-            <Field label="Frase da abertura">
+            <Field label="Título e texto da abertura" hint="1ª linha = título grande. 2ª linha = texto de apoio.">
               {area('heroTagline', s.heroTagline, 2)}
             </Field>
             <Field label="Especialidades / Tipos de vídeo (um por linha)">

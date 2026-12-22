@@ -1,16 +1,12 @@
 import type { SettingsView } from '@/lib/content';
+import { whatsappLink, WHATS } from '@/lib/whatsapp';
 import { InstagramIcon, LinkedinIcon, MailIcon, WhatsappIcon, YoutubeIcon } from './icons';
 
-export function whatsappLink(raw: string): string {
-  const digits = raw.replace(/\D/g, '');
-  return `https://wa.me/${digits.startsWith('55') ? digits : `55${digits}`}`;
-}
-
-/** Ícones das redes. Os canais que ainda não foram informados aparecem como [PREENCHER]. */
-export function Social({ settings, className = '', showMissing = true }: { settings: SettingsView; className?: string; showMissing?: boolean }) {
+/** Ícones das redes. Os canais que ainda não foram informados só aparecem como [PREENCHER] com showMissing (uso interno). */
+export function Social({ settings, className = '', showMissing = false }: { settings: SettingsView; className?: string; showMissing?: boolean }) {
   const links = [
     { key: 'Instagram', href: settings.instagramUrl, Icon: InstagramIcon },
-    { key: 'WhatsApp', href: settings.whatsapp ? whatsappLink(settings.whatsapp) : '', Icon: WhatsappIcon },
+    { key: 'WhatsApp', href: settings.whatsapp ? whatsappLink(settings.whatsapp, WHATS.contato) : '', Icon: WhatsappIcon },
     { key: 'E-mail', href: settings.contactEmail ? `mailto:${settings.contactEmail}` : '', Icon: MailIcon },
     { key: 'LinkedIn', href: settings.linkedinUrl, Icon: LinkedinIcon },
     { key: 'YouTube', href: settings.youtubeUrl, Icon: YoutubeIcon },

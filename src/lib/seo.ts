@@ -28,10 +28,10 @@ export function globalJsonLd(settings: SettingsView) {
         name: settings.aboutName || 'Barbarotti',
         alternateName: ['soubarbarotti'],
         jobTitle: 'Diretor de vídeo com IA',
-        description: 'Diretor de vídeo cinematográfico com IA generativa para marcas e empreendedores, baseado em Palhoça, SC.',
+        description: 'Diretor de vídeo com cara de cinema para imobiliárias, construtoras e marcas.',
         url: `${site}/#sobre`,
         ...(settings.aboutMedia?.img ? { image: absolute(settings.aboutMedia.img.src) } : {}),
-        address: { '@type': 'PostalAddress', addressLocality: 'Palhoça', addressRegion: 'SC', addressCountry: 'BR' },
+        areaServed: ['BR', 'US'],
         knowsAbout: [
           'Vídeo com IA generativa',
           'Direção de vídeo',
@@ -79,7 +79,7 @@ export function projectJsonLd(p: ProjectDetail) {
       inLanguage: 'pt-BR',
       ...(duration ? { duration: `PT${Math.floor(duration / 60)}M${Math.round(duration % 60)}S` } : {}),
       director: { '@id': `${site}/#pessoa` },
-      ...(p.client ? { about: { '@type': 'Organization', name: p.client } } : {}),
+      ...(p.client && !/autoral|conceito/i.test(p.client) ? { about: { '@type': 'Organization', name: p.client } } : {}),
     });
   }
   return { '@context': 'https://schema.org', '@graph': graph };

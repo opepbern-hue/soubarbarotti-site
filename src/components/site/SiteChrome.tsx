@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { getSections, getSettings } from '@/lib/content';
 import { globalJsonLd } from '@/lib/seo';
+import { whatsappLink, WHATS } from '@/lib/whatsapp';
 import { Footer } from './Footer';
 import { Header, type NavItem } from './Header';
 import { JsonLd } from './JsonLd';
@@ -25,7 +26,7 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
     <>
       <JsonLd data={globalJsonLd(settings)} />
       <SmoothScroll />
-      <Header items={items} ctaLabel="Fale comigo" />
+      <Header items={items} ctaLabel="WhatsApp" ctaHref={settings.whatsapp ? whatsappLink(settings.whatsapp, WHATS.menu) : '/#contato'} />
       <main id="conteudo" tabIndex={-1} className="outline-none">
         {children}
       </main>

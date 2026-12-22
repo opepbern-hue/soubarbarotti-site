@@ -1,5 +1,6 @@
 // Leitura do conteúdo do site, com cache e resiliência total a falhas de banco.
 // O admin limpa o cache (tag "site") a cada gravação, e o worker avisa quando uma mídia fica pronta.
+import { semCidade, semRascunho } from './privacidade';
 import 'server-only';
 import { unstable_cache } from 'next/cache';
 import { prisma } from './db';
@@ -76,8 +77,8 @@ export type ProjectDetail = ProjectCard & {
 
 export const DEFAULT_SETTINGS: SettingsView = {
   heroMedia: null,
-  heroLocation: 'Palhoça, SC & remoto',
-  heroTagline: 'Dirijo vídeos com cara de cinema feitos com IA generativa, para marcas e empreendedores. Sem set, sem câmera, sem elenco.',
+  heroLocation: '240+ vídeos editados desde 2020. Atendo online, Brasil e exterior.',
+  heroTagline: 'Vídeo com cara de cinema para quem vende.\nFilmes com IA dirigidos por mim, do roteiro ao corte final, para imobiliárias, construtoras e marcas.',
   heroList: ['Filmes de marca', 'Comerciais e anúncios', 'Vídeo imobiliário', 'Marca pessoal em vídeo', 'Conteúdo para redes'],
   numbersUseCounters: false,
   numbersPhrase: 'A IA gera as cenas. **Eu decido** o que entra, o que é refeito e como tudo vira **um filme só**.',
@@ -87,7 +88,7 @@ export const DEFAULT_SETTINGS: SettingsView = {
   aboutName: 'Barbarotti',
   aboutRole: 'Diretor de vídeo com IA',
   aboutBio:
-    'Tenho 21 anos e moro em Palhoça (SC). Dirijo vídeos com IA generativa para marcas e empreendedores.\n\nAntes de gerar qualquer imagem, eu planejo cada cena. Depois cuido do acabamento até o vídeo ter cara de cinema.\n\nEstou construindo isso do zero e mostro o processo no Instagram, erros incluídos.',
+    'Tenho 21 anos e dirijo vídeos com IA generativa para marcas e empreendedores.\n\nAntes de gerar qualquer imagem, eu planejo cada cena. Depois cuido do acabamento até o vídeo ter cara de cinema.\n\nEstou construindo isso do zero e mostro o processo no Instagram, erros incluídos.',
   contactEmail: 'contato@soubarbarotti.com.br',
   whatsapp: '',
   instagramUrl: 'https://www.instagram.com/soubarbarotti/',
@@ -96,11 +97,11 @@ export const DEFAULT_SETTINGS: SettingsView = {
   footerLine1: 'a sua ideia,',
   footerLine2: 'com cara de cinema.',
   entityPhrase:
-    'Barbarotti (@soubarbarotti) é diretor de vídeo cinematográfico com IA generativa para marcas e empreendedores, baseado em Palhoça, SC.',
+    'Barbarotti (@soubarbarotti) é diretor de vídeo cinematográfico com IA generativa para marcas e empreendedores.',
   ogMedia: null,
-  seoTitle: 'Vídeo cinematográfico com IA para marcas | soubarbarotti',
+  seoTitle: 'Vídeo com IA para imobiliárias e marcas | Barbarotti',
   seoDescription:
-    'Sou o Barbarotti, diretor de vídeo com IA em Palhoça (SC). Filmes de marca, comerciais e vídeos imobiliários sem set, câmera ou elenco.',
+    'Vídeo com cara de cinema para imobiliárias, construtoras e marcas. Uma pessoa dirige tudo, do roteiro ao corte final. 240+ vídeos editados desde 2020. Chame no WhatsApp.',
   privacyUpdatedAt: '2026-01-01T00:00:00.000Z',
 };
 
@@ -164,7 +165,7 @@ export const DEFAULT_SECTIONS: Record<string, SectionView> = {
 export const DEFAULT_PROCESS_STEPS = [
   { id: '1', number: 1, title: 'Roteiro e storyboard', description: 'Planejo o vídeo inteiro antes de gerar qualquer imagem: cena por cena, plano por plano.', tools: '', media: null },
   { id: '2', number: 2, title: 'Consistência de personagem', description: 'O mesmo "ator" em todas as cenas, do primeiro ao último frame.', tools: 'Midjourney (Omni Reference / --oref)', media: null },
-  { id: '3', number: 3, title: 'Image-to-video', description: 'Cada imagem-chave vira um clipe animado.', tools: 'Kling, Runway Gen-4, Veo, Sora, Luma', media: null },
+  { id: '3', number: 3, title: 'Image-to-video', description: 'Cada imagem-chave vira um clipe animado.', tools: 'Kling, Runway, Veo, Seedance', media: null },
   { id: '4', number: 4, title: 'Upscaling', description: 'Levo a resolução final para 4K.', tools: 'Topaz', media: null },
   { id: '5', number: 5, title: 'Color grade', description: 'Unifico os clipes gerados num visual só. É aqui que nasce o look de cinema.', tools: 'DaVinci Resolve, Premiere', media: null },
 ];
@@ -206,7 +207,7 @@ export const getSettings = unstable_cache(
       return {
         heroMedia: toMediaView(s.heroMedia),
         heroLocation: s.heroLocation.replace(/^●?\s*REC:\s*/i, ''),
-        heroTagline: s.heroTagline,
+        heroTagline: semCidade(s.heroTagline),
         heroList: Array.isArray(s.heroList) ? (s.heroList as string[]) : DEFAULT_SETTINGS.heroList,
         numbersUseCounters: s.numbersUseCounters,
         numbersPhrase: s.numbersPhrase,
@@ -215,7 +216,7 @@ export const getSettings = unstable_cache(
         aboutTag: s.aboutTag,
         aboutName: s.aboutName,
         aboutRole: s.aboutRole,
-        aboutBio: s.aboutBio,
+        aboutBio: semCidade(s.aboutBio),
         contactEmail: s.contactEmail,
         whatsapp: s.whatsapp,
         instagramUrl: s.instagramUrl,
@@ -223,10 +224,10 @@ export const getSettings = unstable_cache(
         youtubeUrl: s.youtubeUrl,
         footerLine1: s.footerLine1,
         footerLine2: s.footerLine2,
-        entityPhrase: s.entityPhrase,
+        entityPhrase: semCidade(s.entityPhrase),
         ogMedia: toMediaView(s.ogMedia),
         seoTitle: s.seoTitle || DEFAULT_SETTINGS.seoTitle,
-        seoDescription: s.seoDescription || DEFAULT_SETTINGS.seoDescription,
+        seoDescription: semCidade(s.seoDescription) || DEFAULT_SETTINGS.seoDescription,
         privacyUpdatedAt: s.privacyUpdatedAt ? s.privacyUpdatedAt.toISOString() : DEFAULT_SETTINGS.privacyUpdatedAt,
       };
     } catch (err) {
@@ -393,7 +394,7 @@ export const getProcessSteps = unstable_cache(
   async () => {
     try {
       const rows = await prisma.processStep.findMany({ orderBy: { number: 'asc' }, include: { media: { select: mediaSelect } } });
-      return rows.map((s) => ({ id: s.id, number: s.number, title: s.title, description: s.description, tools: s.tools, media: toMediaView(s.media) }));
+      return rows.map((s) => ({ id: s.id, number: s.number, title: s.title, description: semRascunho(s.description).texto, tools: semRascunho(s.tools).texto, media: toMediaView(s.media) }));
     } catch {
       return DEFAULT_PROCESS_STEPS;
     }
@@ -443,7 +444,8 @@ export const getFaqs = unstable_cache(
   async () => {
     try {
       const rows = await prisma.faq.findMany({ where: { published: true }, orderBy: { order: 'asc' } });
-      return rows.map((f) => ({ id: f.id, question: f.question, answer: f.answer }));
+      // Pergunta sem resposta não aparece no site (continua no admin para você preencher)
+      return rows.filter((f) => f.answer.trim() && !semRascunho(f.answer).vazio).map((f) => ({ id: f.id, question: f.question, answer: f.answer }));
     } catch {
       return DEFAULT_FAQS;
     }

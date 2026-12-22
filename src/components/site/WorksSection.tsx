@@ -6,8 +6,10 @@ import type { ProjectCard, SectionView } from '@/lib/content';
 import { isPortrait } from '@/lib/media-shared';
 import { AutoVideo } from './AutoVideo';
 import { Container, RecLabel, Viewfinder } from './Hud';
+import { WHATS } from '@/lib/whatsapp';
 import { ArrowUpRight } from './icons';
 import { Fill } from './Text';
+import { WhatsappCta } from './WhatsappCta';
 import { timecode, useCursorFollower } from './WorkCard';
 
 function ProjectStackCard({
@@ -91,7 +93,7 @@ function ProjectStackCard({
                   </span>
 
                   <span className="flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-wider text-black transition-[background-color,scale] duration-300 group-hover:bg-zinc-200 group-hover:scale-105 shadow-xl">
-                    Ver Case <ArrowUpRight className="size-4" />
+                    Ver o filme <ArrowUpRight className="size-4" />
                   </span>
                 </div>
               </div>
@@ -185,7 +187,7 @@ function ProjectStackCard({
               </div>
 
               <span className="pointer-events-auto self-start sm:self-end flex items-center gap-2 rounded-full bg-white px-5 py-2.5 font-display text-[13px] font-bold uppercase tracking-wider text-black transition-[background-color,scale] duration-300 group-hover:bg-zinc-200 group-hover:scale-105 shadow-2xl">
-                Ver Case <ArrowUpRight className="size-4" />
+                Ver o filme <ArrowUpRight className="size-4" />
               </span>
             </div>
           </>
@@ -195,7 +197,7 @@ function ProjectStackCard({
         <span
           ref={dotRef}
           aria-hidden
-          className={`pointer-events-none absolute left-0 top-0 z-30 hidden lg:grid size-20 place-items-center rounded-full bg-[#ff6a00] font-display text-[11px] font-bold uppercase tracking-wider text-black shadow-2xl transition-opacity duration-200 ${
+          className={`pointer-events-none absolute left-0 top-0 z-30 hidden lg:grid size-20 place-items-center rounded-full bg-bordo font-display text-[11px] font-bold uppercase tracking-wider text-white shadow-2xl transition-opacity duration-200 ${
             hovering ? 'opacity-90' : 'opacity-0'
           }`}
         >
@@ -211,9 +213,11 @@ function ProjectStackCard({
 export function WorksSection({
   projects,
   section,
+  whatsapp,
 }: {
   projects: ProjectCard[];
   section: SectionView;
+  whatsapp: string;
 }) {
   if (!projects.length) return null;
 
@@ -237,7 +241,7 @@ export function WorksSection({
                 <span className="block text-zinc-400 font-normal">{section.titleLine2}</span>
               ) : (
                 <span className="block text-zinc-400 font-normal text-[18px] sm:text-[22px] mt-1 font-sans">
-                  Mais de 120+ projetos entregues
+                  240+ vídeos editados desde 2020
                 </span>
               )}
             </h2>
@@ -247,7 +251,7 @@ export function WorksSection({
             href="/portfolio"
             className="hidden items-center gap-2 font-display text-[13px] font-semibold uppercase tracking-[0.06em] text-white/90 border border-white/20 bg-white/5 hover:bg-white hover:text-black rounded-full px-5 py-2.5 transition-colors duration-300 md:flex shadow-lg"
           >
-            Portfólio completo (+120 projetos entregues) <ArrowUpRight className="size-4" />
+            Ver todos os filmes <ArrowUpRight className="size-4" />
           </Link>
         </div>
       </div>
@@ -267,12 +271,16 @@ export function WorksSection({
       </div>
 
       {/* Botão Inferior para Portfólio Completo */}
-      <div className="mt-16 sm:mt-20 flex justify-center relative z-10 px-5">
+      <div className="relative z-10 mt-16 flex flex-col items-center gap-3 px-5 text-center sm:mt-20">
+        <p className="mb-3 max-w-[22ch] font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] sm:text-[36px]">
+          Quer um filme assim para o que você vende?
+        </p>
+        <WhatsappCta number={whatsapp} text={WHATS.trabalhos} />
         <Link
           href="/portfolio"
           className="inline-flex items-center gap-2 font-display text-[14px] font-semibold uppercase tracking-[0.05em] text-white hover:bg-white hover:text-black transition-[background-color,color,scale] duration-300 border border-white/20 rounded-full px-7 py-3.5 bg-black/80 shadow-2xl hover:scale-105 active:scale-95"
         >
-          Ver o portfólio completo (+120 projetos entregues) <ArrowUpRight className="size-4" />
+          Ver todos os filmes <ArrowUpRight className="size-4" />
         </Link>
       </div>
     </section>

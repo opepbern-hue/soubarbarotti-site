@@ -62,10 +62,12 @@ export function ProcessList({ steps }: { steps: ProcessStepView[] }) {
                     <span className="max-w-[360px] text-[17px] font-light leading-[1.35] text-fumaca lg:text-[15px]">
                       <SplitText text={s.description} speed="fast" mode="words" delay={100} />
                     </span>
-                    <span className="font-display text-[12px] font-medium uppercase tracking-[0.06em]">
-                      <span className="text-fumaca font-normal">Ferramentas · </span>
-                      <span className="font-semibold text-black">{s.tools}</span>
-                    </span>
+                    {s.tools ? (
+                      <span className="font-display text-[12px] font-medium uppercase tracking-[0.06em]">
+                        <span className="text-fumaca font-normal">Ferramentas · </span>
+                        <span className="font-semibold text-black">{s.tools}</span>
+                      </span>
+                    ) : null}
                   </span>
                 </button>
               </ScrollReveal>

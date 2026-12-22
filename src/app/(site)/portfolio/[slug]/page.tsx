@@ -8,6 +8,8 @@ import { Picture } from '@/components/site/Picture';
 import { ProjectStage } from '@/components/site/ProjectStage';
 import { Fill, Paragraphs } from '@/components/site/Text';
 import { WorkRow } from '@/components/site/WorkRow';
+import { WhatsappCta } from '@/components/site/WhatsappCta';
+import { WHATS } from '@/lib/whatsapp';
 import { getProject, getSections, getSettings } from '@/lib/content';
 import { absolute, projectJsonLd } from '@/lib/seo';
 
@@ -24,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = p.seoTitle || (filled(p.category) ? `${p.title}: ${p.category}` : p.title);
   const description =
     p.seoDescription || (filled(p.shortDescription) ? p.shortDescription : `Vídeo com IA generativa dirigido por Barbarotti (@soubarbarotti): ${p.title}.`);
-  const image = p.media?.img?.src ? absolute(p.media.img.src) : absolute('/og.png');
+  const image = p.media?.img?.src ? absolute(p.media.img.src) : absolute('/og.jpg');
   return {
     title,
     description,
@@ -99,6 +101,10 @@ export default async function ProjectPage({ params }: Props) {
               </dl>
             ) : null}
 
+            <div className="pb-[60px] lg:pb-[90px]">
+              <WhatsappCta number={settings.whatsapp} text={WHATS.filme(p.title)} label="Quero um filme nessa linha" tone="escuro" className="w-full sm:w-auto" />
+            </div>
+
             {blocks.length ? (
               <div className="flex flex-col gap-[60px] pb-[70px] lg:gap-[90px] lg:pb-[110px]">
                 {blocks.map((b) => (
@@ -158,7 +164,7 @@ export default async function ProjectPage({ params }: Props) {
         ) : null}
       </div>
 
-      {contact && contact.enabled ? <Contact section={contact} settings={settings} /> : null}
+      {contact && contact.enabled ? <Contact section={contact} settings={settings} whatsText={WHATS.filme(p.title)} /> : null}
     </article>
   );
 }

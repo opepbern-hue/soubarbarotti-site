@@ -27,7 +27,7 @@ import { absolute } from '@/lib/seo';
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  const image = s.ogMedia?.img?.src ? absolute(s.ogMedia.img.src) : absolute('/og.png');
+  const image = s.ogMedia?.img?.src ? absolute(s.ogMedia.img.src) : absolute('/og.jpg');
   return {
     title: { absolute: s.seoTitle || 'soubarbarotti' },
     description: s.seoDescription,
@@ -74,7 +74,7 @@ export default async function HomePage() {
       ) : null}
 
       {on('trabalhos') && featured.length ? (
-        <WorksSection projects={featured} section={sec('trabalhos')} />
+        <WorksSection projects={featured} section={sec('trabalhos')} whatsapp={settings.whatsapp} />
       ) : null}
 
       {on('processo') ? (

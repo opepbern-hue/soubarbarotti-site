@@ -41,7 +41,7 @@ export function SectionHeading({
   const sizes =
     size === 'page'
       ? 'text-[51px] leading-[0.9] tracking-[-0.03em] font-medium md:text-[64px] lg:text-[80px]'
-      : 'text-[48px] leading-none tracking-[-0.04em] font-semibold lg:text-[56px]';
+      : 'text-[clamp(40px,11vw,48px)] leading-[1.1] tracking-[-0.03em] font-semibold lg:text-[56px]';
   return (
     <div className={`${center ? 'flex flex-col items-center text-center' : ''} ${tab ? 'md:text-center lg:text-left' : ''} ${className}`}>
       {label ? (

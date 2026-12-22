@@ -24,7 +24,7 @@ export function Faq({ section, faqs }: { section: SectionView; faqs: FaqView[] }
                 <span aria-hidden className="faq-icon relative mt-0.5 size-6 flex-none rounded-full bg-nevoa text-carvao ring-1 ring-linha" />
               </summary>
               <div className="flex flex-col gap-3 pb-7 pr-10 text-[16px] leading-[1.45] text-fumaca">
-                <Paragraphs text={f.answer || '[PREENCHER: sua resposta]'} />
+                <Paragraphs text={f.answer} />
               </div>
             </details>
           ))}

@@ -3,12 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { RollText } from './Hud';
 import { CloseIcon, InstagramIcon, MenuIcon } from './icons';
 
 export type NavItem = { label: string; href: string; section?: string };
 
-export function Header({ items, ctaLabel }: { items: NavItem[]; ctaLabel: string }) {
+export function Header({ items, ctaLabel, ctaHref }: { items: NavItem[]; ctaLabel: string; ctaHref: string }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -128,25 +127,34 @@ export function Header({ items, ctaLabel }: { items: NavItem[]; ctaLabel: string
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram @soubarbarotti"
-              className="group flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 font-display text-[12px] font-semibold uppercase tracking-wider text-white transition-all hover:bg-white/20 hover:border-white/30"
+              className="grid size-9 place-items-center rounded-full text-white transition-colors hover:bg-white/20"
             >
-              <InstagramIcon className="size-3.5 text-white transition-transform group-hover:scale-110" />
-              <span>Instagram</span>
+              <InstagramIcon className="size-4 text-white" />
             </a>
-            <Link
-              href="/#contato"
-              aria-label="Fale comigo"
-              className="roll-host flex h-9 items-center rounded-full bg-white px-5 font-display text-[12px] font-bold uppercase text-black shadow-md transition-all hover:bg-zinc-200 active:scale-95"
+            <a
+              href={ctaHref}
+              target={ctaHref.startsWith('http') ? '_blank' : undefined}
+              rel="noopener"
+              className="flex h-10 items-center rounded-full bg-white px-5 font-display text-[14px] font-semibold text-black transition-colors hover:bg-zinc-200"
             >
-              <RollText text="Fale comigo" />
-            </Link>
+              {ctaLabel}
+            </a>
           </div>
 
-          {/* Botão Hambúrguer Mobile */}
+          {/* Celular: o WhatsApp fica à vista, ao lado do menu */}
+          <div className="flex items-center gap-2 lg:hidden">
+          <a
+            href={ctaHref}
+            target={ctaHref.startsWith('http') ? '_blank' : undefined}
+            rel="noopener"
+            className="flex h-11 items-center rounded-full bg-white px-4 font-display text-[14px] font-semibold text-black"
+          >
+            {ctaLabel}
+          </a>
           <button
             ref={toggleRef}
             type="button"
-            className="grid size-10 place-items-center rounded-lg border border-white/20 bg-black/60 text-white transition-all hover:bg-zinc-900 active:scale-95 lg:hidden"
+            className="grid size-11 place-items-center rounded-full border border-white/20 bg-black/60 text-white transition-all hover:bg-zinc-900 active:scale-95 lg:hidden"
             aria-expanded={open}
             aria-controls="menu-celular"
             aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -154,6 +162,7 @@ export function Header({ items, ctaLabel }: { items: NavItem[]; ctaLabel: string
           >
             {open ? <CloseIcon className="size-5 text-white" /> : <MenuIcon className="size-5 text-white" />}
           </button>
+          </div>
         </div>
 
         {/* Menu Suspenso Mobile */}
@@ -191,26 +200,15 @@ export function Header({ items, ctaLabel }: { items: NavItem[]; ctaLabel: string
               </ul>
             </nav>
 
-            {/* CTA Mobile: Container com Instagram e Fale Comigo */}
-            <div className="pt-2 flex flex-col gap-2 rounded-2xl border border-white/10 bg-zinc-950 p-2">
-              <a
-                href="https://instagram.com/soubarbarotti"
-                target="_blank"
-                rel="noreferrer"
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 font-display text-[13px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/20"
-              >
-                <InstagramIcon className="size-4 text-white" />
-                <span>Instagram (@soubarbarotti)</span>
-              </a>
-              <Link
-                href="/#contato"
-                onClick={() => setOpen(false)}
-                aria-label="Fale comigo"
-                className="roll-host flex h-11 w-full items-center justify-center rounded-xl bg-white font-display text-[13px] font-bold uppercase text-black shadow-lg transition-transform active:scale-[0.98]"
-              >
-                <RollText text="Fale comigo" />
-              </Link>
-            </div>
+            <a
+              href={ctaHref}
+              target={ctaHref.startsWith('http') ? '_blank' : undefined}
+              rel="noopener"
+              onClick={() => setOpen(false)}
+              className="flex min-h-[52px] w-full items-center justify-center rounded-full bg-white font-display text-[16px] font-semibold text-black"
+            >
+              Chamar no WhatsApp
+            </a>
 
             <div className="flex items-center justify-between border-t border-white/10 pt-4 text-xs text-zinc-400">
               <span className="font-medium">@soubarbarotti</span>

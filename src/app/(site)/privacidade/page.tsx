@@ -18,7 +18,7 @@ export default async function PrivacidadePage() {
     {
       title: 'Quem cuida dos seus dados',
       body: [
-        `Este site é do Barbarotti (@soubarbarotti), diretor de vídeo com IA em Palhoça, SC. Sou eu o responsável pelos dados enviados aqui. Contato: ${email}.`,
+        `Este site é do Barbarotti (@soubarbarotti), diretor de vídeo com IA. Sou eu o responsável pelos dados enviados aqui. Contato: ${email}.`,
       ],
     },
     {

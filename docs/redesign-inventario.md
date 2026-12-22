@@ -30,7 +30,7 @@
 1. **Hero (`Hero.tsx` — `SectionConfig.id = "hero"`, `order = 1`, `enabled = true`)**
    - **Mídia de fundo (`settings.heroMedia`):** ID `cmuwwgwv10000vyp501t9gm2y` (`VIDEO`, `READY`, `1920×1080`, `33.1s`, arquivo `/media/cmuwwgwv10000vyp501t9gm2y/porsche-gt3-rs.webm`, variantes `720p_mp4`, `720p_webm`, `1080p_mp4`, `1080p_webm`, `poster`).
    - **Textos (`SiteSettings`):**
-     - `heroLocation`: `"Palhoça, SC & Remoto"`
+     - `heroLocation`: `"[cidade] & Remoto"`
      - `heroTagline`: `"Direção cinematográfica e motion design com IA generativa para marcas e empreendedores que buscam alto padrão visual e conversão real."`
      - `heroList`: `["Comerciais de Alto Padrão", "Vídeos com IA & Motion Design", "Audiovisual Imobiliário", "Posicionamento de Autoridade", "Copy & Funis de Conversão"]`
    - **Equivalente na Referência (Paragon):** `section.home-hero_wrap` — faixa superior `#f8f8f8` com título gigante em máscara vazada (*knockout text*) revelando o vídeo em movimento, vídeo full-bleed (`100svh`), subtítulo condensado centralizado na base, botão retangular Coral Red (`#ff5b4b`) com borda `1px solid #100f0f` e metadados nos cantos inferiores.
@@ -88,7 +88,7 @@
        1. `"Sou diretor criativo especializado em produzir filmes comerciais, vídeos de posicionamento e criativos de alta conversão unindo cinema, motion design e inteligência artificial generativa."`
        2. `"Enquanto o mercado usa IA no piloto automático gerando vídeos genéricos, meu trabalho é aplicar direção de cena, psicologia de vendas, ritmo de montagem, sound design e color grading profissional em cada frame."`
        3. `"De comerciais automotivos e lançamentos imobiliários de alto padrão a vídeos de autoridade para especialistas: entrego estética de grande produtora com a agilidade que o digital exige."`
-       4. `"Baseado em Palhoça, SC — atendendo marcas, construtoras, incorporadoras e empreendedores em todo o Brasil e no exterior."`
+       4. `"Baseado em [cidade] — atendendo marcas, construtoras, incorporadoras e empreendedores em todo o Brasil e no exterior."`
    - **Mídia (`About.tsx`):** `settings.aboutMedia` no banco aponta para `cmussdhch000avycuh2n31m9j` (`placeholder: true`), porém o componente utiliza `photos[0]?.media ?? settings.aboutMedia` (foto real `cmvgp6ciy001nll1ddhblo46l` — `DSC00637.jpg`, `3934×4918`) e mais fotos reais do acervo `FOTO` para o mural estilo Polaroid da Paragon.
    - **Equivalente na Referência (Paragon):** `section.home-pillars_wrap` + `section.home-gallery_wrap` — fundo escuro `#100f0f`, fita vetorial S-curve em Teal `#508992` atravessando a seção, título `96px` (`QUEM DIRIGE A CENA`), 3 colunas de pilares editoriais com divisor horizontal e vitrine de retratos em molduras Polaroid (`#f8f8f8`) inclinadas com parallax no scroll e CTA Coral Red (`#ff5b4b`).
 
